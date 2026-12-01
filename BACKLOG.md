@@ -8,3 +8,5 @@
 
 ### Current priority
 PG-002: crypto tests, vault UI, recovery, isolated deployment and browser verification. See [roadmap](docs/AGILE_PLAN.md). Cloud synchronization follows broker and removal workflows.
+
+PG-002 remaining: isolated Git-linked preview, verify CSP and no network submission, browser tests for storage, locking, restore and concurrent tabs, security review. Do not use real data until gate passes.

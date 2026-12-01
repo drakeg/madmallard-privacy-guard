@@ -13,3 +13,6 @@ Inspired by [f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers). S
 
 ## Development
 See [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SPRINTS.md](SPRINTS.md), [BACKLOG.md](BACKLOG.md) and [RELEASES.md](RELEASES.md).
+
+## Roadmap
+[Agile plan and security acceptance criteria](docs/AGILE_PLAN.md). The local vault is under development; do not enter real information into the public prototype.

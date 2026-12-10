@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateCases,metrics,draft} from '../vault/cases.mjs';
+import {validateProfile} from '../vault/profile.mjs';
+import {seal,openVault} from '../vault/crypto.mjs';
+import {validateBrand} from '../vault/brand.mjs';
+const c={id:'one',broker:'Example Directory',status:'submitted',evidence:'Synthetic listing',minutes:15};
+test('case outcomes distinguish submissions from verified removals',()=>{assert.deepEqual(metrics([c]),{confirmed:1,verified:0,minutes:15});assert.deepEqual(metrics([{...c,status:'verified'}]),{confirmed:1,verified:1,minutes:15});assert.equal(metrics([{...c,status:'not-mine'}]).confirmed,0)});
+test('invalid cases rejected',()=>{assert.throws(()=>validateCases([c,c]));assert.throws(()=>validateCases([{...c,minutes:-1}]));assert.throws(()=>validateCases([{...c,status:'sent automatically'}]))});
+test('case records round trip in encrypted profile',async()=>{const p='synthetic case passphrase';const data=validateProfile({names:'Example Person',cases:[c]});const record=await seal(data,p);assert.ok(!JSON.stringify(record).includes(c.evidence));assert.deepEqual(validateProfile(await openVault(record,p)),data)});
+test('draft does not automatically include personal identifiers',()=>{assert.match(draft(c.broker),/Example Directory/);assert.ok(!draft(c.broker).includes(c.evidence))});
+test('brand validation restricts palettes',()=>{assert.deepEqual(validateBrand({name:'Example Privacy',palette:'slate'}),{name:'Example Privacy',palette:'slate'});assert.throws(()=>validateBrand({name:'Example',palette:'url(https://example.invalid)'}))});

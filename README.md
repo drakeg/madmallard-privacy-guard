@@ -18,3 +18,6 @@ See [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SPRINTS.md](SPR
 [Agile plan and security acceptance criteria](docs/AGILE_PLAN.md). The local vault is under development; do not enter real information into the public prototype.
 
 The experimental vault source is in `vault/`; deploy that directory as its own isolated origin, never alongside the public demo. Use synthetic data only until documented security acceptance passes. Run `node --test tests/*.test.mjs`.
+
+## Pilot workspace
+The manual workspace records exposure cases and drafts in the encrypted vault. No automatic broker search or transmission. Deployer name and palette are configurable in vault/brand.mjs. See [pilot criteria](docs/PERSONAL_PILOT.md) and [branding requirements](docs/WHITE_LABEL.md). Synthetic data only until acceptance.

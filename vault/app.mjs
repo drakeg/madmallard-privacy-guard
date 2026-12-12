@@ -1,3 +1,5 @@
+import catalog from './catalog.mjs';
+import {validateDirectory,mountDirectory} from './directory.mjs';
 import {states,validateCases,metrics,draft} from './cases.mjs';
 import {applyBrand} from './brand.mjs';
 import {seal,openVault} from './crypto.mjs';
@@ -5,6 +7,7 @@ import {fields,validateProfile,parseBackup} from './profile.mjs';
 const $=id=>document.getElementById(id), key='privacy-guard-vault-v1';
 let password=null,epoch=0,busy=false,timer,cases=[],editing=null,baseline=null;
 applyBrand(document);
+mountDirectory(document,validateDirectory(catalog));
 for(const state of states){const option=document.createElement('option');option.value=state;option.textContent=state;$('case-status').append(option)}
 function clearEditor(){editing=null;$('case-form').reset();$('draft').value=''}
 function renderCases(){const m=metrics(cases);$('metrics').textContent=m.confirmed+' confirmed · '+m.verified+' verified removed · '+m.minutes+' manual minutes';$('case-list').replaceChildren();for(const c of cases){const row=document.createElement('article'),label=document.createElement('p');label.textContent=c.broker+' — '+c.status;row.append(label);for(const [name,action] of [['Edit',()=>{editing=c.id;$('broker').value=c.broker;$('case-status').value=c.status;$('evidence').value=c.evidence;$('minutes').value=c.minutes}],['Preview draft',()=>{$('draft').value=draft(c.broker)}],['Delete case',()=>{if(confirm('Delete this case? Save workspace to persist.')){cases=cases.filter(x=>x.id!==c.id);clearEditor();renderCases()}}]]){const btn=document.createElement('button');btn.type='button';btn.textContent=name;btn.onclick=action;row.append(btn)}$('case-list').append(row)}}
@@ -12,7 +15,7 @@ $('cancel-edit').onclick=clearEditor;
 $('case-form').onsubmit=e=>{e.preventDefault();if(!password||busy)return;try{const c={id:editing??crypto.randomUUID(),broker:$('broker').value,status:$('case-status').value,evidence:$('evidence').value,minutes:Number($('minutes').value)};cases=validateCases([...cases.filter(x=>x.id!==c.id),c]);clearEditor();renderCases();status('Case updated in memory. Encrypt and save to persist.')}catch{status('Invalid case or case limit reached.')}};
 $('save-all').onclick=()=>$('form').requestSubmit();
 const status=s=>{$('status').textContent=s};
-function lock(){epoch++;password=null;baseline=null;cases=[];clearEditor();renderCases();clearTimeout(timer);$('password').value='';$('backup').value='';fields.forEach(f=>$(f).value='');$('profile').hidden=true;$('gate').hidden=false;status('Vault locked. Unsaved edits discarded.')}
+function lock(){epoch++;password=null;baseline=null;cases=[];$('directory-search').value='';$('directory-search').dispatchEvent(new Event('input'));clearEditor();renderCases();clearTimeout(timer);$('password').value='';$('backup').value='';fields.forEach(f=>$(f).value='');$('profile').hidden=true;$('gate').hidden=false;status('Vault locked. Unsaved edits discarded.')}
 function activity(){if(password){clearTimeout(timer);timer=setTimeout(lock,300000)}}
 function show(data,p){password=p;cases=validateCases(data.cases??[]);clearEditor();renderCases();baseline=localStorage.getItem(key);fields.forEach(f=>$(f).value=data[f]);$('gate').hidden=true;$('profile').hidden=false;activity()}
 function available(){if(!isSecureContext||!crypto.subtle)throw Error('Secure context required')}

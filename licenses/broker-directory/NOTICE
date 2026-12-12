@@ -1,0 +1,58 @@
+# Notice
+
+This repository adapts opt-out and privacy-request URLs from public datasets and the California data broker registry. Those URLs were checked on 2026-10-01, categorized, and given notes for this list. The adaptation is not endorsed by the sources.
+
+## PersProtect
+
+The PersProtect Data Broker Opt-Out List is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+- Dataset: https://github.com/Persprotect/data-broker-opt-out-list
+- Publisher: PersProtect, https://persprotect.com
+- Copyright (c) 2026 PersProtect
+- License: https://creativecommons.org/licenses/by/4.0/
+
+Rows whose `sources` value includes `persprotect` use URLs from that dataset. Changes were made: categories, notes, HTTP status, and dead or duplicate handling differ from the original file.
+
+## The Markup and CalMatters
+
+Data from The Markup and CalMatters investigation "We caught companies making it harder to delete your personal data online" is licensed under the Apache License 2.0.
+
+- Dataset: https://github.com/the-markup/investigation-data-broker-opt-out-pages
+- License: https://www.apache.org/licenses/LICENSE-2.0
+
+Rows whose `sources` value includes `markup` use URLs from that dataset. Changes were made, including which URL was kept when a company published more than one and the notes written for this catalog.
+
+## California Privacy Protection Agency
+
+Rows whose `sources` value includes `cppa` use the privacy-rights URL a data broker submitted in the California Data Broker Registry published by the California Privacy Protection Agency.
+
+- Registry: https://www.cppa.ca.gov/data_broker_registry/
+
+The registry page is a government publication. Notes in this catalog were written for this list.
+
+## Company sites and official choice pages
+
+Some `manual` rows are official consumer tools recorded from the publisher, including the FTC Do Not Call Registry, DMAChoice, the Digital Advertising Alliance, and California DROP. Further `manual` rows were taken from each company's own opt-out or privacy page, and from these official choice pages:
+
+- YourOnlineChoices, the European Interactive Digital Advertising Alliance choice site: https://www.youronlinechoices.com/uk/your-ad-choices
+- YourAdChoices Canada, the Digital Advertising Alliance of Canada: https://www.youradchoices.ca/choices
+- Network Advertising Initiative opt-out instructions: https://thenai.org/how-to-opt-out/
+- Canada's National Do Not Call List (CRTC): https://www.lnnte-dncl.gc.ca/en/
+- UK open electoral register (GOV.UK): https://www.gov.uk/electoral-register/opt-out-of-the-open-register
+
+Further `manual` rows are Canadian official pages, including Canada Post advertising-mail choices, the Canadian Marketing Association Do Not Mail service, Elections Canada and provincial voters-list pages, and privacy-commissioner guidance or complaint forms:
+
+- Office of the Privacy Commissioner of Canada: https://www.priv.gc.ca/en/privacy-topics/information-and-advice-for-individuals/your-privacy-rights/raise-privacy-concern/
+- Office of the Information and Privacy Commissioner for British Columbia: https://www.oipc.bc.ca/forms/individuals/complaints/
+- Office of the Information and Privacy Commissioner of Alberta: https://oipc.ab.ca/privacy-correction-complaint
+- Commission d'acces a l'information du Quebec: https://formulaire.cai.gouv.qc.ca/
+
+Those pages belong to their publishers. This repository stores the link, a category, and a short note.
+
+## Optery public directory
+
+Optery publishes a directory of data-broker names at https://www.optery.com/data-brokers/. That directory is licensed CC BY-NC-SA 4.0. This repository uses those public names only as a coverage checklist. It does not copy Optery's database, opt-out guides, or descriptions. URLs added after that check come from each company's own site.
+
+## This repository
+
+Original text, category organization, and generated Markdown in this repository are under the MIT License in [LICENSE](LICENSE). That MIT grant does not remove the attribution requirement for CC BY 4.0 material or the notice requirement for Apache 2.0 material.

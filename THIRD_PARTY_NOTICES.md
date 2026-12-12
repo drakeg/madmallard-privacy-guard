@@ -15,3 +15,6 @@ The following projects are acknowledged as inspiration or candidate integrations
 External services such as Have I Been Pwned and Google Results About You are not bundled; their terms, API access and commercial-use conditions require separate review.
 
 Before incorporating a dependency, code or data: record its version/commit, origin, exact copyright notice and license; preserve required license texts, attribution and applicable NOTICE files; document modifications; check transitive dependencies and data/model terms. Store redistributed notices under licenses/ and link them from the application Credits page. Do not imply upstream endorsement. The project's MIT license does not override upstream licenses.
+
+## Bundled broker catalog
+Imported 851 HTTPS link records from cvs0/Data-Brokers-List revision `2645c7235cef66eaf83e3dd6964ea51c9ceae0ab`. Transformation retains names, categories, URLs and source identifiers; notes omitted. Original MIT license and NOTICE plus CC BY 4.0 and Apache 2.0 texts are in `licenses/broker-directory/`. PersProtect (CC BY 4.0), The Markup and CalMatters (Apache 2.0), California Privacy Protection Agency and official company pages are credited in the preserved NOTICE. No noncommercial directory content intentionally copied; no claim of endorsement or current link validity.

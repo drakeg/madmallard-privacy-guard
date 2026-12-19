@@ -12,3 +12,6 @@ PG-002 increment: local profile UI, locking, encrypted export/restore, strict ho
 
 ## Accelerated MVP — PG-003/004 manual workflow increment
 Implemented encrypted case management, status metrics, minimal-disclosure draft previews and initial deployer branding. No automatic discovery or submission. Acceptance: synthetic unit and browser tests, isolated preview, catalog provenance and real-data pilot security gate. See [personal pilot](docs/PERSONAL_PILOT.md) and [white-label architecture](docs/WHITE_LABEL.md).
+
+## PG-003 — Broker directory increment
+Pinned 851-entry directory with provenance, local filtering, pagination, and guided suspected-case creation. No automatic identity lookup or request submission. Real-data gate stays closed pending end-to-end browser acceptance and security review.

@@ -16,3 +16,5 @@ Introduce shared validated brand configuration and upstream adapters during the 
 
 ### Next ready work
 Complete broker catalog ingestion with source notices, searchable links, end-to-end browser tests, Docker packaging, pilot security review, and measured real-data acceptance. White-label configuration currently supports name and preset palettes; admin editor, logos, reports and tenant branding remain pending.
+
+PG-003 remaining: browser acceptance, official link freshness checks, guided confirmed exposure workflow, Docker deployment and measured personal pilot. The directory is now imported; do not confuse catalog entries with confirmed exposures.

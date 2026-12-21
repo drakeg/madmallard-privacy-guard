@@ -9,7 +9,7 @@ Local-first personal privacy management and authorized data broker removal workf
 [External prototype](https://madmallard-privacy-guard.vercel.app) — synthetic data only. Do not enter personal information. The prototype is currently deployed independently of this repository.
 
 ## Acknowledgments
-Inspired by [f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for upstream credits, licenses and integration status.
+Inspired by [f*ck data brokers](https://databrokers.dev/) ([source](https://github.com/gary23w/f-ck_data_brokers)). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for upstream credits, licenses and integration status.
 
 ## Development
 See [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SPRINTS.md](SPRINTS.md), [BACKLOG.md](BACKLOG.md) and [RELEASES.md](RELEASES.md).
